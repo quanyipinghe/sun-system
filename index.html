@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D太阳系行星运转系统</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="container">
+        <!-- 3D场景渲染区域 -->
+        <div id="scene-container"></div>
+        
+        <!-- 控制面板 -->
+        <div id="control-panel">
+            <h2>太阳系控制面板</h2>
+            
+            <!-- 动画控制 -->
+            <div class="control-section">
+                <h3>动画控制</h3>
+                <div class="control-group">
+                    <label for="speed-control">时间速度:</label>
+                    <input type="range" id="speed-control" min="0" max="10" value="1" step="0.1">
+                    <span id="speed-value">1x</span>
+                </div>
+                <div class="control-group">
+                    <button id="play-pause-btn">暂停</button>
+                    <button id="reset-btn">重置</button>
+                </div>
+            </div>
+            
+            <!-- 视角控制 -->
+            <div class="control-section">
+                <h3>视角控制</h3>
+                <div class="control-group">
+                    <button id="top-view-btn">俯视图</button>
+                    <button id="side-view-btn">侧视图</button>
+                    <button id="earth-view-btn">地球视角</button>
+                </div>
+            </div>
+            
+            <!-- 显示选项 -->
+            <div class="control-section">
+                <h3>显示选项</h3>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="show-orbits" checked>
+                        显示轨道
+                    </label>
+                    <label>
+                        <input type="checkbox" id="show-labels" checked>
+                        显示标签
+                    </label>
+                    <label>
+                        <input type="checkbox" id="show-info" checked>
+                        显示信息
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 行星信息面板 -->
+        <div id="info-panel">
+            <h3>行星信息</h3>
+            <div id="planet-info">
+                <p>点击行星查看详细信息</p>
+            </div>
+        </div>
+        
+        <!-- 状态栏 -->
+        <div id="status-bar">
+            <span id="current-date">模拟时间: 2026-01-18</span>
+            <span id="fps-counter">FPS: 60</span>
+        </div>
+    </div>
+
+    <!-- JavaScript模块 -->
+    <script src="src/js/planetData.js"></script>
+    <script src="src/js/solarSystem.js"></script>
+    <script src="src/js/controls.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+</html>
