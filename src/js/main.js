@@ -9,32 +9,32 @@ class SolarSystemApp {
     init() {
         try {
             console.log('初始化太阳系3D可视化系统...');
-            
+
             // 验证Three.js是否加载
             if (typeof THREE === 'undefined') {
                 throw new Error('Three.js库未正确加载');
             }
             console.log('✓ Three.js加载成功');
-            
+
             // 验证DOM元素
             const sceneContainer = document.getElementById('scene-container');
             if (!sceneContainer) {
                 throw new Error('找不到scene-container元素');
             }
             console.log('✓ DOM元素验证通过');
-            
+
             // 简单直接的初始化流程
             console.log('开始初始化3D场景...');
             this.initSolarSystem();
             console.log('✓ 3D场景初始化完成');
-            
+
             console.log('初始化控制系统...');
             this.initControls();
             console.log('✓ 控制系统初始化完成');
-            
+
             this.setupEventListeners();
             this.onInitializationComplete();
-            
+
         } catch (error) {
             console.error('初始化失败:', error);
             this.showError('系统初始化失败: ' + error.message);
@@ -44,6 +44,13 @@ class SolarSystemApp {
     showError(message) {
         console.error('系统错误:', message);
         alert('系统错误: ' + message + '\n\n请刷新页面重试。');
+    }
+
+    // 运行时错误处理方法
+    handleRuntimeError(error) {
+        console.error('运行时错误:', error);
+        // 可以在这里添加更复杂的错误处理逻辑
+        // 例如：发送错误报告、显示用户友好的错误提示等
     }
 
     initSolarSystem() {
@@ -96,7 +103,7 @@ class SolarSystemApp {
             sideViewBtn.classList.add('active');
         }
 
-        // 设置默认的控制状态
+        // 设置默认的控制状态 - 动态获取当前日期
         const currentDateElement = document.getElementById('current-date');
         if (currentDateElement) {
             const now = new Date();
@@ -106,27 +113,11 @@ class SolarSystemApp {
 
     onInitializationComplete() {
         console.log('太阳系3D可视化系统初始化完成！');
-        
+
         // 设置初始状态
         this.setInitialState();
-        
-        // 启动性能监控
-        this.startPerformanceMonitoring();
-    }
 
-    setInitialState() {
-        // 设置默认的视角按钮激活状态
-        const sideViewBtn = document.getElementById('side-view-btn');
-        if (sideViewBtn) {
-            sideViewBtn.classList.add('active');
-        }
-
-        // 设置默认的控制状态
-        const currentDateElement = document.getElementById('current-date');
-        if (currentDateElement) {
-            const now = new Date();
-            currentDateElement.textContent = `模拟时间: ${now.toLocaleDateString('zh-CN')} (运行中)`;
-        }
+        // 注意：FPS 计数器已在 SolarSystem 中实现，无需重复
     }
 
     // 公共API方法
@@ -141,38 +132,6 @@ class SolarSystemApp {
     isReady() {
         return this.isInitialized && this.solarSystem && this.controls;
     }
-
-    // 性能监控
-    startPerformanceMonitoring() {
-        if (!this.solarSystem) return;
-
-        // 监控FPS
-        let lastTime = performance.now();
-        let frameCount = 0;
-        let fps = 0;
-
-        const updateFPS = () => {
-            frameCount++;
-            const currentTime = performance.now();
-            
-            if (currentTime >= lastTime + 1000) {
-                fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
-                frameCount = 0;
-                lastTime = currentTime;
-                
-                // 更新FPS显示
-                const fpsElement = document.getElementById('fps-counter');
-                if (fpsElement) {
-                    fpsElement.textContent = `FPS: ${fps}`;
-                    fpsElement.style.color = fps < 30 ? '#ff6b6b' : '#4CAF50';
-                }
-            }
-            
-            requestAnimationFrame(updateFPS);
-        };
-        
-        updateFPS();
-    }
 }
 
 // 全局实例
@@ -183,10 +142,10 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
         solarSystemApp = new SolarSystemApp();
         solarSystemApp.init();
-        
+
         console.log('🌍 太阳系3D可视化系统已启动！');
         console.log('📊 系统状态:', solarSystemApp.isReady() ? '正常运行' : '初始化中...');
-        
+
     } catch (error) {
         console.error('应用启动失败:', error);
         alert('应用启动失败: ' + error.message);

@@ -9,13 +9,13 @@ class Controls {
     initEventListeners() {
         // 动画控制
         this.initAnimationControls();
-        
+
         // 视角控制
         this.initViewControls();
-        
+
         // 显示选项
         this.initDisplayControls();
-        
+
         // 窗口大小变化
         this.initWindowResize();
     }
@@ -37,7 +37,7 @@ class Controls {
         playPauseBtn.addEventListener('click', () => {
             const isAnimating = this.solarSystem.toggleAnimation();
             playPauseBtn.textContent = isAnimating ? '暂停' : '播放';
-            
+
             // 更新状态栏
             this.updateAnimationStatus(isAnimating);
         });
@@ -156,7 +156,8 @@ class Controls {
     updateAnimationStatus(isAnimating) {
         const currentDateElement = document.getElementById('current-date');
         const status = isAnimating ? '运行中' : '已暂停';
-        currentDateElement.textContent = `模拟时间: 2026-01-18 (${status})`;
+        const now = new Date();
+        currentDateElement.textContent = `模拟时间: ${now.toLocaleDateString('zh-CN')} (${status})`;
     }
 
     updateCurrentDate() {
@@ -168,7 +169,7 @@ class Controls {
     // 键盘快捷键支持
     initKeyboardShortcuts() {
         document.addEventListener('keydown', (event) => {
-            switch(event.key) {
+            switch (event.key) {
                 case ' ':
                     event.preventDefault();
                     const playPauseBtn = document.getElementById('play-pause-btn');

@@ -1,14 +1,17 @@
-/* 太阳系3D可视化系统样式 */
+/* 太阳系3D可视化系统样式 - Cinematic Upgrade */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600&family=Orbitron:wght@400;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    user-select: none;
 }
 
 body {
-    font-family: 'Arial', sans-serif;
-    background: radial-gradient(ellipse at center, #000000 0%, #000033 100%);
-    color: white;
+    font-family: 'Exo 2', sans-serif;
+    background: #000;
+    color: #e0e0e0;
     overflow: hidden;
     height: 100vh;
 }
@@ -28,94 +31,152 @@ body {
     z-index: 1;
 }
 
+/* 玻璃拟态通用样式 */
+.glass-panel {
+    background: rgba(10, 15, 30, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 12px;
+    color: #eee;
+    transition: all 0.3s ease;
+}
+
 /* 控制面板样式 */
 #control-panel {
     position: absolute;
     top: 20px;
     left: 20px;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 20px;
-    border-radius: 10px;
-    width: 300px;
+    width: 280px;
+    padding: 24px;
     z-index: 10;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
+}
+
+#control-panel:hover {
+    background: rgba(10, 15, 30, 0.85);
+    border-color: rgba(64, 115, 217, 0.3);
 }
 
 #control-panel h2 {
-    margin-bottom: 15px;
-    color: #4CAF50;
+    margin-bottom: 20px;
+    color: #4073d9;
     text-align: center;
-    font-size: 18px;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 16px;
+    text-shadow: 0 0 10px rgba(64, 115, 217, 0.5);
 }
 
 .control-section {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .control-section h3 {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     color: #87CEEB;
-    font-size: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-    padding-bottom: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+    font-weight: 600;
 }
 
 .control-group {
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 .control-group label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
     font-size: 12px;
+    color: #aaa;
 }
 
-.control-group input[type="range"] {
+/* 自定义 Range Slider */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
     width: 100%;
-    margin-bottom: 5px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    outline: none;
 }
 
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #4073d9;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(64, 115, 217, 0.8);
+    transition: all 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #5d9eff;
+}
+
+/* 自定义 Button */
 .control-group button {
-    background: linear-gradient(135deg, #4CAF50, #45a049);
-    border: none;
-    color: white;
-    padding: 8px 12px;
-    margin: 2px;
-    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    padding: 8px 16px;
+    margin: 4px 2px;
+    border-radius: 4px;
     cursor: pointer;
     font-size: 11px;
-    transition: all 0.3s ease;
+    font-family: 'Exo 2', sans-serif;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .control-group button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+    background: rgba(64, 115, 217, 0.2);
+    border-color: rgba(64, 115, 217, 0.5);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(64, 115, 217, 0.2);
 }
 
-.control-group button:active {
-    transform: translateY(0);
+.control-group button.active {
+    background: rgba(64, 115, 217, 0.8) !important;
+    border-color: #4073d9;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(64, 115, 217, 0.4);
+}
+
+/* Checkbox */
+input[type="checkbox"] {
+    accent-color: #4073d9;
+    margin-right: 8px;
 }
 
 /* 行星信息面板 */
 #info-panel {
     position: absolute;
-    bottom: 20px;
-    left: 20px;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 20px;
-    border-radius: 10px;
-    width: 300px;
+    bottom: 30px;
+    left: 30px;
+    width: 320px;
+    padding: 24px;
     z-index: 10;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
 }
 
 #info-panel h3 {
-    margin-bottom: 15px;
-    color: #FF6B6B;
-    text-align: center;
-    font-size: 16px;
+    margin-bottom: 20px;
+    color: #fdb813;
+    text-align: left;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(253, 184, 19, 0.3);
+    padding-bottom: 10px;
 }
 
 #planet-info {
@@ -124,18 +185,29 @@ body {
 }
 
 #planet-info h4 {
-    color: #4CAF50;
-    margin-bottom: 8px;
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 300;
 }
 
 #planet-info .info-row {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 4px;
 }
 
 #planet-info .info-label {
     color: #87CEEB;
+    font-size: 12px;
+}
+
+#planet-info span:last-child {
+    color: #fff;
+    font-weight: 400;
+    font-family: monospace;
 }
 
 /* 状态栏 */
@@ -143,39 +215,41 @@ body {
     position: absolute;
     bottom: 20px;
     right: 20px;
-    background: rgba(0, 0, 0, 0.8);
-    padding: 10px 15px;
-    border-radius: 5px;
+    background: transparent;
+    padding: 10px;
     z-index: 10;
-    font-size: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 11px;
+    font-family: monospace;
+    color: rgba(255, 255, 255, 0.5);
 }
 
 #status-bar span {
-    margin-right: 15px;
+    margin-left: 20px;
 }
 
 /* 响应式设计 */
 @media (max-width: 768px) {
     #control-panel {
-        top: 10px;
-        left: 10px;
-        width: 250px;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border-radius: 0 0 12px 12px;
         padding: 15px;
     }
-    
+
     #info-panel {
-        bottom: 10px;
-        left: 10px;
-        width: 250px;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        border-radius: 12px 12px 0 0;
         padding: 15px;
     }
-    
+
     #control-panel h2,
     #info-panel h3 {
         font-size: 16px;
     }
-    
+
     .control-group button {
         padding: 6px 10px;
         font-size: 10px;
@@ -183,12 +257,13 @@ body {
 }
 
 @media (max-width: 480px) {
+
     #control-panel,
     #info-panel {
         width: 200px;
         font-size: 11px;
     }
-    
+
     .control-group button {
         padding: 5px 8px;
         font-size: 9px;
@@ -197,9 +272,17 @@ body {
 
 /* 动画效果 */
 @keyframes pulse {
-    0% { opacity: 0.8; }
-    50% { opacity: 1; }
-    100% { opacity: 0.8; }
+    0% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.8;
+    }
 }
 
 .loading {
@@ -226,7 +309,8 @@ body {
 }
 
 /* 加载屏幕样式 */
-#loading-screen, #error-screen {
+#loading-screen,
+#error-screen {
     position: fixed;
     top: 0;
     left: 0;
@@ -239,7 +323,8 @@ body {
     z-index: 1000;
 }
 
-.loading-content, .error-content {
+.loading-content,
+.error-content {
     text-align: center;
     color: white;
     max-width: 400px;
@@ -257,8 +342,13 @@ body {
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 .progress-bar {
@@ -415,16 +505,18 @@ button.active {
 
 /* 移动设备优化 */
 @media (max-width: 768px) {
-    .loading-content, .error-content {
+
+    .loading-content,
+    .error-content {
         max-width: 300px;
         padding: 30px 20px;
     }
-    
+
     .welcome-panel {
         max-width: 320px;
         padding: 25px;
     }
-    
+
     .error-panel {
         top: 10px;
         right: 10px;
